@@ -24,7 +24,7 @@
                         <label class="form-check-label" for="modoID">ID de crédito</label>
                     </div>
 
-                    <div class="form-check form-check-inline">
+                    <div class="form-check form-check-inline" style="display:none">
                         <input class="form-check-input" type="radio" name="modoBusqueda" id="modoNombre" value="nombre"
                             <?= (isset($_POST['modoBusqueda']) && $_POST['modoBusqueda'] === 'nombre') ? 'checked' : '' ?>>
                         <label class="form-check-label" for="modoNombre">Nombre del cliente</label>
