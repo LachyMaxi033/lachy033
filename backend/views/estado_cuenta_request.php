@@ -1,3 +1,4 @@
+
 <?php
 
 // vista_estado_cuenta.php
