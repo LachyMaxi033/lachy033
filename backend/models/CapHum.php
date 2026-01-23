@@ -1101,16 +1101,25 @@ class CapHum extends Model
     {
         $query = <<<SQL
         SELECT 
-            id, 
-            nombres, 
-            apellidop, 
-            apellidom, 
-            numero_empleado, 
-            estatus, 
-            user_name
-        FROM estado_cuenta.persona
-        WHERE estatus = 'Baja'
-        ORDER BY numero_empleado ASC
+            p.nombres,
+            p.apellidop,
+            p.apellidom,
+            p.numero_empleado,
+            p.numero_empleado AS external_id,
+            d.nombre AS departamento,
+            pu.nombre AS nombre_puesto,
+            bp.fecha_baja,
+            bp.id AS registro_baja,
+            bp.motivo,
+            bp.descripcion,
+            p.user_name
+        FROM estado_cuenta.persona p
+        INNER JOIN estado_cuenta.baja_persona bp ON p.id = bp.id_persona
+        LEFT JOIN estado_cuenta.asigna_puesto ap ON p.id = ap.id_persona
+        LEFT JOIN estado_cuenta.puesto pu ON ap.id_puesto = pu.id
+        LEFT JOIN estado_cuenta.departamento d ON pu.departamento_id = d.id
+        WHERE p.estatus = 'Baja'
+        ORDER BY bp.fecha_baja DESC
         SQL;
 
         try {
