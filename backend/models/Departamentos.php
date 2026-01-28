@@ -95,7 +95,7 @@ class Departamentos extends Model
             $r = $db->queryOne(
                 "
                 UPDATE estado_cuenta.puesto
-                SET nombre='$nombre' WHERE id=$id_puesto
+                SET nombre='$nombre', clave='$nombre' WHERE id=$id_puesto
             ");
             $datos = is_array($r) ? $r : [];
 
