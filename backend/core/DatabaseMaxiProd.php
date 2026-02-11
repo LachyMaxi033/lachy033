@@ -11,7 +11,7 @@ class DatabaseMaxiProd
         // 🔧 Ajusta tus valores aquí
         $servidor = "maxi-base.cluster-csa4gsaishoe.us-east-1.rds.amazonaws.com";   // tu host
         $puerto   = "3306";        // puerto MySQL
-        $esquema  = "movil-prod";     // nombre de tu BD
+        $esquema  = "maxi-prod";     // nombre de tu BD
         $usuario  = "jesus.ruvalcaba";        // usuario
         $password = "data6P?hwAW6";            // contraseña
 
