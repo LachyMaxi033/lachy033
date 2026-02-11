@@ -6,12 +6,15 @@ class DatabaseAWS
 {
     private $db;
 
-    function __construct()
+    /**
+     * @param string|null $esquema Nombre de la BD: "movil-prod" (por defecto) o "maxi-prod" (p. ej. oferta_documentos / Documentación S3)
+     */
+    function __construct($esquema = null)
     {
         // 🔧 Ajusta tus valores aquí
         $servidor = "maxi-base.cluster-csa4gsaishoe.us-east-1.rds.amazonaws.com";   // tu host
         $puerto   = "3306";        // puerto MySQL
-        $esquema  = "movil-prod";    // nombre de tu BD (ubicacion por idCliente)
+        $esquema  = $esquema ?? "movil-prod";  // movil-prod por defecto; pasar "maxi-prod" para documentación/oferta_documentos
         $usuario  = "jesus.ruvalcaba";        // usuario
         $password = "data6P?hwAW6";            // contraseña
 
