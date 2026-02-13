@@ -8,32 +8,14 @@ class Database
 {
     private $db;
 
-    private function loadEnv($path)
-    {
-        if (!file_exists($path)) {
-            throw new \Exception("Archivo .env no encontrado en $path");
-        }
-        $lines = file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-        foreach ($lines as $line) {
-            if (strpos(trim($line), '#') === 0) continue;
-            list($name, $value) = explode('=', $line, 2);
-            $name = trim($name);
-            $value = trim($value);
-            putenv("$name=$value");
-            $_ENV[$name] = $value;
-        }
-    }
-
     function __construct()
     {
-        $this->loadEnv(__DIR__ . '/../../.env');
-
         // 🔧 Ajusta tus valores aquí
-        $servidor = getenv('DB2_SERVIDOR');
-        $puerto   = getenv('DB2_PUERTO');
-        $esquema  = getenv('DB2_ESQUEMA');
-        $usuario  = getenv('DB2_USUARIO');
-        $password = getenv('DB2_PASSWORD');
+        $servidor = "34.9.147.5";   // tu host
+        $puerto   = "3306";        // puerto MySQL
+        $esquema  = "estado_cuenta";     // nombre de tu BD
+        $usuario  = "ledger";        // usuario
+        $password = "A[M/eQPgcis`RY4V";            // contraseña
 
         // Cadena MySQL
         $cadena = "mysql:host=$servidor;port=$puerto;dbname=$esquema;charset=utf8mb4";
